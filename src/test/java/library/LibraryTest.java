@@ -1,8 +1,12 @@
 package library;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -77,5 +81,16 @@ class LibraryTest {
         Loan loan = library.lend("M-01", "C-001", DAY);
         assertFalse(loan.isLate(DAY.plusDays(14)));
         assertTrue(loan.isLate(DAY.plusDays(15)));
+    }
+    @Test
+    void searchIgnoresCase() {
+        List<Book> found = library.searchByTitle("software");
+        assertEquals(1, found.size());
+        assertEquals(ISBN, found.get(0).getIsbn());
+    }
+
+    @Test
+    void searchWithNoMatchReturnsEmptyList() {
+        assertTrue(library.searchByTitle("cooking").isEmpty());
     }
 }
