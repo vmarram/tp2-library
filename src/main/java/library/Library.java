@@ -4,7 +4,9 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+
 
 public class Library {
     private static final int MAX_LOANS = 5;
@@ -78,5 +80,15 @@ public class Library {
             }
         }
         return count;
+    }
+    public List<Book> searchByTitle(String keyword) {
+        List<Book> result = new ArrayList<>();
+        String k = keyword.toLowerCase(Locale.ROOT);
+        for (Book book : books.values()) {
+            if (book.getTitle().toLowerCase(Locale.ROOT).contains(k)) {
+                result.add(book);
+            }
+        }
+        return result;
     }
 }
