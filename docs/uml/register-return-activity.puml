@@ -1,0 +1,21 @@
+@startuml
+|Librarian|
+start
+:Enter the copy number;
+|System|
+:Find the open loan;
+:Close the loan;
+if (returned late?) then (yes)
+  :Suspend the member;
+else (no)
+endif
+if (copy reserved?) then (yes)
+  :Keep the copy aside;
+  :Notify the member who reserved it;
+else (no)
+  :Mark the copy available;
+endif
+|Librarian|
+:Receive the confirmation;
+stop
+@enduml

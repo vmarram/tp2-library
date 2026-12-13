@@ -1,0 +1,26 @@
+@startuml
+|Librarian|
+start
+:Enter the member number;
+|System|
+:Check borrowing rights;
+if (rights OK?) then (no)
+  :Display "rights refused" (3a);
+  stop
+else (yes)
+endif
+|Librarian|
+repeat
+  :Enter the copy number;
+  |System|
+  if (copy reserved for another member?) then (yes)
+    :Refuse the copy (5a);
+  else (no)
+    :Register the loan\n(due date = today + 14 days);
+  endif
+  |Librarian|
+repeat while (another copy?) is (yes) not (no)
+|System|
+:Display the loan summary;
+stop
+@enduml
