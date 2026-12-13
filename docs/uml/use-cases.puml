@@ -12,7 +12,7 @@ rectangle "Library system" {
   usecase "Search the catalog" as Search
   usecase "Reserve a book" as Reserve
   usecase "Renew a loan" as Renew
-  usecase "Register a loan" as Lend
+  usecase "Lend copies" as Lend
   usecase Return as "Register a return
 --
 extension points
